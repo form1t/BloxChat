@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Main Menu</title>
+</head>
+<body>
+
+<h2>Main Menu</h2>
+
+<p>Welcome, {{ user.username }}!</p>
+
+{% if user.profile.avatar %}
+    <img src="{{ user.profile.avatar }}" alt="Avatar" width="100"><br><br>
+{% endif %}
+
+<a href="{% url 'profile' %}"><button>Profile</button></a>
+<a href="#"><button>Chats</button></a>
+<a href="#"><button>Post</button></a>
+<a href="{% url 'logout' %}"><button>Logout</button></a>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Общий чат</title>
+</head>
+<body>
+
+    <!-- Заголовок чата (из модели Message) -->
+    <h1>
+        {% if message.name %}
+            {{ message.name }}
+        {% else %}
+            Чат {{ message.id }}
+        {% endif %}
+    </h1>
+
+    <!-- Аватар чата (из модели Message) -->
+    {% if message.avatar %}
+        <img src="{{ message.avatar.url }}" alt="Аватар чата" width="100">
+    {% endif %}
+
+    <hr>
+
+    <!-- Список сообщений (теперь точно работаем с моделью ChatMessage) -->
+    {% for msg in messages %}
+        <div style="margin-bottom: 15px; border-bottom: 1px solid #ccc; padding-bottom: 5px;">
+            <!-- Отправитель и время -->
+            <strong>{{ msg.sender.username }}</strong>
+            <small>({{ msg.created_at|date:"d.m.Y H:i" }})</small>
+
+            <!-- Текст сообщения -->
+            <p>{{ msg.text }}</p>
+        </div>
+    {% empty %}
+        <p>Сообщений пока нет.</p>
+    {% endfor %}
+
+    <hr>
+
+    <!-- Форма отправки -->
+    <form method="post">
+        {% csrf_token %}
+        <label for="text">Ваше сообщение:</label><br>
+        <textarea id="text" name="text" rows="4" cols="50" required></textarea><br><br>
+        <button type="submit">Отправить</button>
+    </form>
+
+</body>
+</html>

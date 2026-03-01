@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+</head>
+<body>
+
+<h2>Profile</h2>
+
+<p><strong>Username:</strong> {{ profile.user.username }}</p>
+
+{% if profile.avatar %}
+    <p><strong>Avatar:</strong></p>
+    <img src="{{ profile.avatar }}" alt="Avatar" width="150">
+{% else %}
+    <p>No Avatar</p>
+{% endif %}
+
+<h3>Edit Profile</h3>
+<form method="post">
+    {% csrf_token %}
+    <label>Username:</label><br>
+    <input type="text" name="username" value="{{ profile.user.username }}"><br><br>
+
+    <label>Avatar URL:</label><br>
+    <input type="text" name="avatar" value="{{ profile.avatar }}"><br><br>
+
+    <button type="submit">Save</button>
+</form>
+
+<br>
+<a href="{% url 'index' %}"><button>Back to Menu</button></a>
+
+</body>
+</html>
